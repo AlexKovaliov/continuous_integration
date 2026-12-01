@@ -1,4 +1,4 @@
-name: CI
+name: CI/CD
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  build-and-test:
+  CI:
     runs-on: ubuntu-latest
 
     steps:
@@ -31,9 +31,9 @@ jobs:
       - name: Run tests
         run: npm test
 
-  build-and-push:
+  Deploy:
     runs-on: ubuntu-latest
-    needs: build-and-test
+    needs: CI
     if: github.event_name == 'push'
     steps:
       - name: Check out code
