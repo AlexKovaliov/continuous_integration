@@ -7,13 +7,14 @@
     "db:migrate": "node src/db/migrate.js",
     "docker:build": "docker build -t cicd .",
     "docker:run": "docker run -p 3000:3000 --init --env-file .env --rm cicd",
-    "format-and-lint-fix": "npm run format:fix && npm run lint:fix",
-    "format:fix": "npx prettier . --write",
+    "check": "npm run format:check && lint:check && test",
+    "fix": "npm run format:fix && npm run lint:fix",
     "format:check": "npx prettier . --check",
+    "format:fix": "npx prettier . --write",
     "lint:check": "npx eslint .",
     "lint:fix": "npx eslint . --fix",
-    "start": "node src/server.js",
-    "test": "jest"
+    "test": "jest",
+    "start": "node src/server.js"
   },
   "keywords": [],
   "author": "",
